@@ -72,7 +72,14 @@ export function ProjectCard({
       </Link>
       <CardHeader className="px-3">
         <div className="space-y-2">
-          <CardTitle className="mt-1 text-lg">{title}</CardTitle>
+          <CardTitle className="mt-1 text-lg">
+            <Link
+              href={href || "#"}
+              className="hover:underline"
+            >
+              {title}
+            </Link>
+          </CardTitle>
           <time className="font-sans text-sm text-foreground/70">{dates}</time>
           <div className="hidden font-sans text-sm underline print:visible">
             {link?.replace("https://", "").replace("www.", "").replace("/", "")}

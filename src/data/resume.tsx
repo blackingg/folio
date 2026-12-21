@@ -25,6 +25,7 @@ export const DATA = {
     "React",
     "Next.js",
     "React Native",
+    "Expo",
     "Electron",
     "Three.js",
     "React Three Fiber",
@@ -38,6 +39,7 @@ export const DATA = {
     "Vite",
     "Node.js",
     "Supabase",
+    "PostgreSQL",
     "Web Audio API",
   ],
   navbar: [
@@ -278,6 +280,51 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "Plate Pilot",
+      href: "https://www.platepilot.me/",
+      dates: "Sept 2026 - Present",
+      active: true,
+      featured: true,
+      description:
+        "A food delivery app for Nigeria. Order from kitchens near you, choose your portion and extras, see the full price before you pay, then track your rider to the door. Kitchens manage their menus, orders and earnings in the same app, while riders get their own app for picking up deliveries.",
+      technologies: [
+        "React Native",
+        "Expo",
+        "Supabase",
+        "PostgreSQL",
+        "TypeScript",
+        "React",
+        "Astro",
+      ],
+      links: [
+        {
+          type: "Source - Web",
+          href: "https://www.platepilot.me/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/platepilot.png",
+      images: [
+        {
+          src: "/platepilot/home.webp",
+          alt: "Home screen with food categories and featured restaurants",
+        },
+        {
+          src: "/platepilot/kitchen.webp",
+          alt: "A kitchen's page with its combos and menu",
+        },
+        {
+          src: "/platepilot/dish.webp",
+          alt: "A dish with portion sizes and extras to choose from",
+        },
+        {
+          src: "/platepilot/cart.webp",
+          alt: "The cart, with items grouped into packs and a subtotal",
+        },
+      ],
+      video: "",
+    },
+    {
       title: "Shelf",
       href: "https://www.shelf.ng/",
       dates: "Nov 2025",
@@ -421,7 +468,6 @@ export const DATA = {
       href: "https://breakfastplace-blackingg.vercel.app/",
       dates: "Oct 2023",
       active: true,
-      featured: true,
       description:
         "A restaurant website where ordering isn't just clicking \"add to cart.\" Want bread? Put it on the burger. Cheese? Absolutely. Onions? Get those things out of here. I built an interactive ordering experience that lets customers actually construct their meal, while keeping it simple enough that nobody needs a tutorial to order breakfast.",
       technologies: [

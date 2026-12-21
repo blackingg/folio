@@ -1,4 +1,5 @@
 import { getBlogPosts, getPlaylistsWithPosts } from "@/data/blog";
+import { PROJECTS, projectPath } from "@/data/projects";
 import { DATA } from "@/data/resume";
 import { NextResponse } from "next/server";
 export const dynamic = "force-static";
@@ -47,6 +48,12 @@ export async function GET() {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...PROJECTS.map((project) => ({
+      url: `${baseUrl}${projectPath(project)}`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    })),
     ...playlists.map((playlist) => ({
       url: `${baseUrl}/blog/playlist/${playlist.slug}`,
       lastModified: newestPostDate,
