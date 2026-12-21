@@ -130,7 +130,7 @@ export const DATA = {
         "Built a separate rider app covering applications, claiming nearby jobs, pickup, and handoff with a code the customer reads out at the door.",
         "Designed the backend on Supabase and PostgreSQL, with row-level security separating customers, kitchens, riders and admins, and prices and delivery fees calculated on the server.",
         "Integrated Paystack for checkout, saved cards, refunds, and scheduled payouts to kitchens and riders.",
-        "Built the admin console for approving kitchens and riders, handling stuck orders, and looking up payments.",
+        "Built the admin console to manage internal operations.",
       ],
     },
     {
