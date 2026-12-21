@@ -115,6 +115,25 @@ export const DATA = {
       ],
     },
     {
+      company: "Plate Pilot",
+      href: "https://www.platepilot.me/",
+      badges: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL"],
+      title: "Software Engineer (Contract)",
+      logoUrl: "/platepilot/logo.png",
+      start: "September 2026",
+      end: "Present",
+      description:
+        "Building Plate Pilot, a Nigerian food delivery marketplace, end to end — the app customers and kitchens share, a separate rider app, the admin console, the website, and the backend behind them.",
+      featured: true,
+      responsibilities: [
+        "Built the customer and kitchen app in React Native and Expo — browsing nearby kitchens, portions and extras, cart and checkout, live order tracking, and the kitchen's menu, orders and earnings.",
+        "Built a separate rider app covering applications, claiming nearby jobs, pickup, and handoff with a code the customer reads out at the door.",
+        "Designed the backend on Supabase and PostgreSQL, with row-level security separating customers, kitchens, riders and admins, and prices and delivery fees calculated on the server.",
+        "Integrated Paystack for checkout, saved cards, refunds, and scheduled payouts to kitchens and riders.",
+        "Built the admin console for approving kitchens and riders, handling stuck orders, and looking up payments.",
+      ],
+    },
+    {
       company: "Shelf",
       href: "https://www.shelf.ng/",
       badges: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
@@ -286,7 +305,7 @@ export const DATA = {
       active: true,
       featured: true,
       description:
-        "A food delivery app for Nigeria. Order from kitchens near you, choose your portion and extras, see the full price before you pay, then track your rider to the door. Kitchens manage their menus, orders and earnings in the same app, while riders get their own app for picking up deliveries.",
+        "Good food is usually close by. Getting it to your door is the hard part. I was hired to build Plate Pilot to fix that: order from kitchens around you, pick your portion and extras, and track your rider till they're outside. Kitchens sell from the same app, and riders get their own.",
       technologies: [
         "React Native",
         "Expo",
