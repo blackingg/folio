@@ -8,6 +8,7 @@ import { ProjectsSection } from "@/components/projects-section";
 import { toViscoseProjects } from "@/components/viscose/select";
 import { SkillPills } from "@/components/skill-pills";
 import { WorkStack } from "@/components/work-stack";
+import { PROJECTS } from "@/data/projects";
 import { DATA } from "@/data/resume";
 import { getBlogPosts } from "@/data/blog";
 
@@ -55,7 +56,7 @@ export default async function Page() {
         <ProjectsSection
           heading="Don't believe me? Check out my projects!"
           projects={toViscoseProjects(
-            DATA.projects.filter((project) => (project as any).featured),
+            PROJECTS.filter((project) => project.featured),
           )}
         />
 

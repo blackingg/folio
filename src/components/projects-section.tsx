@@ -105,8 +105,6 @@ function StillProjects({
           <li key={project.title}>
             <Link
               href={project.href || "#"}
-              target={project.href ? "_blank" : undefined}
-              rel={project.href ? "noopener noreferrer" : undefined}
               className="group block space-y-2"
             >
               <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-muted">

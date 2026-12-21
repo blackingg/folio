@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -230,6 +230,9 @@ type CardState = {
   dim: number;
   push: number;
 };
+
+const STEP_BUTTON =
+  "pointer-events-auto -mx-1 inline-flex size-9 items-center justify-center rounded-full transition-colors hover:text-foreground disabled:opacity-30 disabled:hover:text-neutral-500";
 
 export function ViscoseCarousel({
   projects,
@@ -967,18 +970,22 @@ export function ViscoseCarousel({
     };
   }, [count, sources, compact, layout, loop, stepRef, open]);
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      open(front);
-      return;
-    }
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    const dir = e.key === "ArrowRight" ? 1 : -1;
+  const step = (dir: 1 | -1) => {
     const next = Math.round(targetRef.current ?? progressRef.current) + dir;
     if (!loop && (next < 0 || next > count - 1)) return;
     targetRef.current = next;
     velRef.current = 0;
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      // Enter on a link or button inside the panel is that control's own.
+      if (e.target === e.currentTarget) open(front);
+      return;
+    }
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    step(e.key === "ArrowRight" ? 1 : -1);
   };
 
   if (degraded) return <>{fallback}</>;
@@ -1028,11 +1035,31 @@ export function ViscoseCarousel({
               srLabel={srLabel}
               lead={eyebrow}
             />
-            <p className="text-sm tabular-nums text-neutral-500">
-              {String(front + 1).padStart(2, "0")}
-              <span className="mx-1">/</span>
-              {String(count).padStart(2, "0")}
-            </p>
+            <div className="flex items-center gap-1 text-sm tabular-nums text-neutral-500">
+              <button
+                type="button"
+                aria-label="Previous project"
+                disabled={!loop && front === 0}
+                onClick={() => step(-1)}
+                className={STEP_BUTTON}
+              >
+                <ChevronLeft className="size-4" />
+              </button>
+              <p>
+                {String(front + 1).padStart(2, "0")}
+                <span className="mx-1">/</span>
+                {String(count).padStart(2, "0")}
+              </p>
+              <button
+                type="button"
+                aria-label="Next project"
+                disabled={!loop && front === count - 1}
+                onClick={() => step(1)}
+                className={STEP_BUTTON}
+              >
+                <ChevronRight className="size-4" />
+              </button>
+            </div>
           </div>
 
           <div
@@ -1040,7 +1067,8 @@ export function ViscoseCarousel({
               "absolute bottom-5 flex flex-col gap-2",
               "items-center text-center md:-translate-y-1/2 md:items-start md:text-left",
               full
-                ? "inset-x-6 sm:inset-x-10 md:inset-x-auto md:right-10 md:top-1/2 md:w-[36%] md:max-w-md"
+                ? // Clear of the dock, which the homepage panel already pads for.
+                  "bottom-24 inset-x-6 sm:inset-x-10 md:inset-x-auto md:right-10 md:top-1/2 md:w-[36%] md:max-w-md"
                 : "inset-x-6 md:inset-x-auto md:left-6 md:top-1/2 md:w-[44%]",
               "md:bottom-auto",
             )}
@@ -1091,6 +1119,14 @@ export function ViscoseCarousel({
                 )}
                 {p?.links && p.links.length > 0 && (
                   <div className="pointer-events-auto flex flex-wrap justify-center gap-4 md:justify-start">
+                    {p.internal && p.href && (
+                      <Link
+                        href={p.href}
+                        className="text-xs font-medium text-foreground underline-offset-4 hover:underline sm:text-sm"
+                      >
+                        View project
+                      </Link>
+                    )}
                     {p.links.map((l) => (
                       <Link
                         key={l.href}
